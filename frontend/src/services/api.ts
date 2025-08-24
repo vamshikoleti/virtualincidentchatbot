@@ -23,7 +23,7 @@ export const chatService = {
     return response.data;
   },
 
-  async queryStream(data: ChatQuery): Promise<ReadableStream<ChatAnswer>> {
+  async queryStream(data: ChatQuery): Promise<ReadableStream<Uint8Array>> {
     const response = await fetch(`${API_BASE_URL}/api/v1/chat/query/stream`, {
       method: 'POST',
       headers: {
@@ -37,7 +37,8 @@ export const chatService = {
       throw new Error('No response body');
     }
 
-    return response.body;
+    // The stream returns Uint8Array chunks for SSE; parsing is handled by the caller
+    return response.body as ReadableStream<Uint8Array>;
   },
 };
 

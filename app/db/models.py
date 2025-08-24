@@ -58,7 +58,8 @@ class EmbeddingChunk(Base):
     doc_id: Mapped[int] = mapped_column(Integer, index=True)
     chunk_text: Mapped[str] = mapped_column(Text)
     vector: Mapped[Optional[bytes]] = mapped_column()  # placeholder if using external vector DB
-    metadata: Mapped[Optional[dict]] = mapped_column(JSON)
+    # 'metadata' is reserved by SQLAlchemy's Declarative API; use a different attribute name
+    meta: Mapped[Optional[dict]] = mapped_column("metadata", JSON)
 
 
 class AuditEvent(Base):
