@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",
+        # Ignore unknown keys in .env (e.g., frontend-specific variables)
+        "extra": "ignore",
     }
 
 

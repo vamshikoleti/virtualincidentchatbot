@@ -1,6 +1,13 @@
 from typing import Any, Dict, List, Tuple
 
-import faiss  # type: ignore
+# Make FAISS optional for environments where compiling/installing is not possible
+try:  # pragma: no cover - optional dependency branch
+    import faiss  # type: ignore
+    _faiss_available = True
+except Exception:  # pragma: no cover - fallback when faiss is unavailable
+    faiss = None  # type: ignore
+    _faiss_available = False
+
 from rank_bm25 import BM25Okapi
 
 
@@ -9,7 +16,8 @@ class InMemoryIndex:
         self.documents: List[str] = []
         self.ids: List[Tuple[str, int]] = []  # (doc_type, doc_id)
         self.bm25: BM25Okapi | None = None
-        self.faiss_index: faiss.IndexFlatIP | None = None
+        # Use a loose type for FAISS index since faiss may be unavailable
+        self.faiss_index: Any | None = None
         self.embeddings: List[List[float]] = []
 
     def build(self, docs: List[Tuple[str, int, str, List[float]]]) -> None:
@@ -18,14 +26,15 @@ class InMemoryIndex:
         tokenized = [doc.lower().split() for doc in self.documents]
         self.bm25 = BM25Okapi(tokenized)
         self.embeddings = [d[3] for d in docs]
-        if self.embeddings:
+        if _faiss_available and self.embeddings:
             dim = len(self.embeddings[0])
-            self.faiss_index = faiss.IndexFlatIP(dim)
+            # Only construct a FAISS index when faiss is present
+            self.faiss_index = faiss.IndexFlatIP(dim)  # type: ignore[attr-defined]
             import numpy as np
 
             mat = np.array(self.embeddings, dtype="float32")
-            faiss.normalize_L2(mat)
-            self.faiss_index.add(mat)
+            faiss.normalize_L2(mat)  # type: ignore[attr-defined]
+            self.faiss_index.add(mat)  # type: ignore[union-attr]
 
     def search(self, query: str, query_vec: List[float], bm25_k: int, vec_k: int) -> List[int]:
         import numpy as np
@@ -35,10 +44,10 @@ class InMemoryIndex:
             scores = self.bm25.get_scores(query.lower().split())
             top = list(reversed(sorted(range(len(scores)), key=lambda i: scores[i])))[:bm25_k]
             candidates.update(top)
-        if self.faiss_index and query_vec:
+        if _faiss_available and self.faiss_index and query_vec:
             q = np.array([query_vec], dtype="float32")
-            faiss.normalize_L2(q)
-            _, idxs = self.faiss_index.search(q, vec_k)
+            faiss.normalize_L2(q)  # type: ignore[attr-defined]
+            _, idxs = self.faiss_index.search(q, vec_k)  # type: ignore[union-attr]
             candidates.update(idxs[0].tolist())
         return list(candidates)
 

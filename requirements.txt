@@ -4,12 +4,14 @@ pydantic==2.8.2
 pydantic-settings==2.4.0
 httpx==0.27.0
 python-dotenv==1.0.1
-faiss-cpu==1.8.0
-sentence-transformers==3.0.1
-openai==1.40.0
-redis==5.0.6
+# Optional heavy deps commented for lightweight local run; Docker uses full stack
+# faiss-cpu==1.8.0
+# sentence-transformers==3.0.1
+# openai==1.40.0
+# redis==5.0.6
 SQLAlchemy==2.0.32
-psycopg2-binary==2.9.9
+# Use SQLite for local dev; avoid building psycopg2 on Python 3.13
+# psycopg2-binary==2.9.9
 alembic==1.13.2
 rank-bm25==0.2.2
 sse-starlette==2.1.0
