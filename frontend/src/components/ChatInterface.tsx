@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChatMessage as ChatMessageType } from '../types';
-import { chatService } from '../services/api';
-import ChatMessage from './ChatMessage';
-import ChatInput from './ChatInput';
+import { ChatMessage as ChatMessageType } from '../types/index.ts';
+import { chatService } from '../services/api.ts';
+import ChatMessage from './ChatMessage.tsx';
+import ChatInput from './ChatInput.tsx';
 import { Bot, AlertCircle } from 'lucide-react';
 
 interface ChatInterfaceProps {
@@ -154,7 +154,7 @@ const ChatInterface: React.FC<ChatInterfaceProps> = ({ userRole }) => {
       <ChatInput
         onSendMessage={handleSendMessage}
         isLoading={isLoading}
-        disabled={messages.length === 0 && !isLoading}
+        disabled={isLoading}
       />
     </div>
   );

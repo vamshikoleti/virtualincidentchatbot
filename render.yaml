@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: incident-assistant-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql://app:app@localhost:5432/incidentdb
+      - key: REDIS_URL
+        value: redis://localhost:6379/0
+      - key: CORS_ALLOW_ORIGINS
+        value: "*"
+    healthCheckPath: /api/v1/health
+
+  - type: web
+    name: incident-assistant-frontend
+    env: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://incident-assistant-backend.onrender.com
+
+databases:
+  - name: incidentdb
+    databaseName: incidentdb
+    user: app

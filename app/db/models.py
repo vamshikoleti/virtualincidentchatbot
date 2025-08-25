@@ -58,7 +58,7 @@ class EmbeddingChunk(Base):
     doc_id: Mapped[int] = mapped_column(Integer, index=True)
     chunk_text: Mapped[str] = mapped_column(Text)
     vector: Mapped[Optional[bytes]] = mapped_column()  # placeholder if using external vector DB
-    metadata: Mapped[Optional[dict]] = mapped_column(JSON)
+    chunk_metadata: Mapped[Optional[dict]] = mapped_column(JSON)
 
 
 class AuditEvent(Base):

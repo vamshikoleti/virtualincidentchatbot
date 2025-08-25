@@ -5,20 +5,14 @@ WORKDIR /app
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm ci --only=production
+# Install all dependencies (including dev dependencies)
+RUN npm ci
 
 # Copy source code
 COPY . .
 
-# Build the app
-RUN npm run build
-
-# Install serve to run the app
-RUN npm install -g serve
-
 # Expose port
 EXPOSE 3000
 
-# Start the app
-CMD ["serve", "-s", "build", "-l", "3000"] 
+# Start the development server
+CMD ["npm", "start"] 

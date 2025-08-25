@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import ChatInterface from './components/ChatInterface';
-import UserRoleSelector from './components/UserRoleSelector';
-import { healthService } from './services/api';
+import ChatInterface from './components/ChatInterface.tsx';
+import UserRoleSelector from './components/UserRoleSelector.tsx';
+import { healthService } from './services/api.ts';
 import { AlertCircle, CheckCircle } from 'lucide-react';
 
 function App() {

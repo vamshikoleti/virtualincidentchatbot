@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    cors_allow_origins: List[str] = Field(default_factory=lambda: ["*"])
+    cors_allow_origins: str = Field(default="*")
     auth_required: bool = True
 
     bm25_top_k: int = 50
@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     model_config = {
         "env_file": ".env",
         "env_file_encoding": "utf-8",
+        "extra": "ignore",
     }
 
 

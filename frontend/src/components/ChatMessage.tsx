@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChatMessage as ChatMessageType, Citation, SuggestedTicket, Expert } from '../types';
+import { ChatMessage as ChatMessageType, Citation, SuggestedTicket, Expert } from '../types/index.ts';
 import { MessageSquare, FileText, Users, ExternalLink } from 'lucide-react';
 import clsx from 'clsx';
 
